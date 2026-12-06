@@ -1,5 +1,5 @@
 diff --git a/Signal/AppLaunch/AppDelegate.swift b/Signal/AppLaunch/AppDelegate.swift
-index 44e14af..a3175f4 100644
+index 44e14af0..a3175f42 100644
 --- a/Signal/AppLaunch/AppDelegate.swift
 +++ b/Signal/AppLaunch/AppDelegate.swift
 @@ -17,6 +17,18 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -22,7 +22,7 @@ index 44e14af..a3175f4 100644
          _ application: UIApplication,
          didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil,
 diff --git a/Signal/AppLaunch/AppLifecycleManager.swift b/Signal/AppLaunch/AppLifecycleManager.swift
-index 7f6a0b2..a0492ea 100644
+index a42eb989..638ce7de 100644
 --- a/Signal/AppLaunch/AppLifecycleManager.swift
 +++ b/Signal/AppLaunch/AppLifecycleManager.swift
 @@ -111,9 +111,13 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
@@ -39,7 +39,7 @@ index 7f6a0b2..a0492ea 100644
  
          clearAppropriateNotificationsAndRestoreBadgeCount()
  
-@@ -947,9 +951,14 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
+@@ -953,9 +957,14 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
          // Fetch messages as soon as possible after launching. In particular, when
          // launching from the background, without this, we end up waiting some extra
          // seconds before receiving an actionable push notification.
@@ -55,7 +55,7 @@ index 7f6a0b2..a0492ea 100644
          if registeredState != nil {
              // This should happen at any launch, background or foreground.
 diff --git a/Signal/AppLaunch/MainAppContext.swift b/Signal/AppLaunch/MainAppContext.swift
-index cfcbca4..44e234b 100644
+index cfcbca4e..44e234bc 100644
 --- a/Signal/AppLaunch/MainAppContext.swift
 +++ b/Signal/AppLaunch/MainAppContext.swift
 @@ -141,12 +141,27 @@ class MainAppContext: NSObject, AppContext {
@@ -88,7 +88,7 @@ index cfcbca4..44e234b 100644
      func canPresentNotifications() -> Bool { true }
  
 diff --git a/Signal/AppLaunch/SceneDelegate.swift b/Signal/AppLaunch/SceneDelegate.swift
-index b840bbc..c792dca 100644
+index b840bbc9..c792dcae 100644
 --- a/Signal/AppLaunch/SceneDelegate.swift
 +++ b/Signal/AppLaunch/SceneDelegate.swift
 @@ -32,6 +32,25 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -118,10 +118,10 @@ index b840bbc..c792dca 100644
  
          // These arrive in the connection options rather than via the callbacks
 diff --git a/Signal/ConversationView/CVViewState.swift b/Signal/ConversationView/CVViewState.swift
-index dc31ad3..d5abf3e 100644
+index 7ff0741a..d38ceab8 100644
 --- a/Signal/ConversationView/CVViewState.swift
 +++ b/Signal/ConversationView/CVViewState.swift
-@@ -120,6 +120,10 @@ class CVViewState {
+@@ -122,6 +122,10 @@ class CVViewState {
      let collectionViewContextMenuGestureRecognizer = UILongPressGestureRecognizer()
      var collectionViewContextMenuSecondaryClickRecognizer = UITapGestureRecognizer()
      let collectionViewPanGestureRecognizer = UIPanGestureRecognizer()
@@ -133,7 +133,7 @@ index dc31ad3..d5abf3e 100644
      var collectionViewActiveContextMenuInteraction: ChatHistoryContextMenuInteraction?
      var longPressHandler: CVLongPressHandler?
 diff --git a/Signal/ConversationView/Components/CVComponentGenericAttachment.swift b/Signal/ConversationView/Components/CVComponentGenericAttachment.swift
-index 40a4526..476e204 100644
+index 40a4526d..476e204c 100644
 --- a/Signal/ConversationView/Components/CVComponentGenericAttachment.swift
 +++ b/Signal/ConversationView/Components/CVComponentGenericAttachment.swift
 @@ -424,10 +424,13 @@ class CVComponentGenericAttachment: CVComponentBase, CVComponent, CVAccessibilit
@@ -151,10 +151,10 @@ index 40a4526..476e204 100644
  
          let previewController = QLPreviewController()
 diff --git a/Signal/ConversationView/ConversationInputToolbar.swift b/Signal/ConversationView/ConversationInputToolbar.swift
-index c5cd8c2..2b5332a 100644
+index 8025a1a0..4ad56a99 100644
 --- a/Signal/ConversationView/ConversationInputToolbar.swift
 +++ b/Signal/ConversationView/ConversationInputToolbar.swift
-@@ -998,6 +998,15 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
+@@ -978,6 +978,15 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
                  }
              }()
              attachmentButton.setButtonState(buttonState, usingAnimator: animator)
@@ -170,7 +170,7 @@ index c5cd8c2..2b5332a 100644
          }
  
          //
-@@ -3128,11 +3137,21 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
+@@ -3109,11 +3118,21 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
          bouncingSticker: StickerInfo? = nil,
      ) {
          AssertIsOnMainThread()
@@ -192,7 +192,7 @@ index c5cd8c2..2b5332a 100644
      }
  
      private var _attachmentKeyboard: AttachmentKeyboard?
-@@ -3148,8 +3167,14 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
+@@ -3129,8 +3148,14 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
  
      func showAttachmentKeyboard() {
          AssertIsOnMainThread()
@@ -207,7 +207,7 @@ index c5cd8c2..2b5332a 100644
      }
  
      private func toggleKeyboardType(_ keyboardType: KeyboardType, animated: Bool) {
-@@ -3331,6 +3356,51 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
+@@ -3320,6 +3345,51 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
          inputToolbarDelegate.cameraButtonPressed()
      }
  
@@ -259,7 +259,7 @@ index c5cd8c2..2b5332a 100644
      private func addOrCancelButtonPressed() {
          ImpactHapticFeedback.impactOccurred(style: .light)
          if isEditingMessage {
-@@ -3366,8 +3436,89 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
+@@ -3355,8 +3425,89 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
      private func stickerButtonPressed() {
          ImpactHapticFeedback.impactOccurred(style: .light)
  
@@ -349,7 +349,7 @@ index c5cd8c2..2b5332a 100644
  
      private func keyboardButtonPressed() {
          ImpactHapticFeedback.impactOccurred(style: .light)
-@@ -3437,11 +3588,22 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
+@@ -3426,11 +3577,22 @@ class ConversationInputToolbar: UIView, AttachmentKeyboardDelegate, Conversation
  
      func stickerKeyboard(_: StickerKeyboard, didSelect stickerMetadata: any StickerMetadata) {
          AssertIsOnMainThread()
@@ -373,10 +373,10 @@ index c5cd8c2..2b5332a 100644
      }
  
 diff --git a/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift b/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift
-index 1ffa7f1..60a243b 100644
+index 178bac4c..77fd0fcb 100644
 --- a/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift
 +++ b/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift
-@@ -800,6 +800,47 @@ extension ConversationViewController {
+@@ -804,6 +804,47 @@ extension ConversationViewController {
      }
  
      func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentAt url: URL) {
@@ -424,7 +424,7 @@ index 1ffa7f1..60a243b 100644
          let resourceValues: URLResourceValues?
          do {
              resourceValues = try url.resourceValues(forKeys: [.contentTypeKey, .isDirectoryKey])
-@@ -1016,3 +1057,65 @@ extension ConversationViewController {
+@@ -1029,3 +1070,65 @@ extension ConversationViewController {
          )
      }
  }
@@ -491,7 +491,7 @@ index 1ffa7f1..60a243b 100644
 +
 +#endif
 diff --git a/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift b/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift
-index 356567e..2d90cee 100644
+index 356567ef..2d90cee6 100644
 --- a/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift
 +++ b/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift
 @@ -33,6 +33,14 @@ extension ConversationViewController {
@@ -585,7 +585,7 @@ index 356567e..2d90cee 100644
 +
 +#endif
 diff --git a/Signal/ConversationView/ConversationViewController+MessageActions.swift b/Signal/ConversationView/ConversationViewController+MessageActions.swift
-index 01cdad3..8ab5fbc 100644
+index 01cdad32..8ab5fbc1 100644
 --- a/Signal/ConversationView/ConversationViewController+MessageActions.swift
 +++ b/Signal/ConversationView/ConversationViewController+MessageActions.swift
 @@ -22,6 +22,11 @@ extension ConversationViewController {
@@ -601,11 +601,11 @@ index 01cdad3..8ab5fbc 100644
      }
  
 diff --git a/Signal/ConversationView/ConversationViewController.swift b/Signal/ConversationView/ConversationViewController.swift
-index 23c0095..5a83623 100644
+index 7e91461c..512fd0e3 100644
 --- a/Signal/ConversationView/ConversationViewController.swift
 +++ b/Signal/ConversationView/ConversationViewController.swift
-@@ -233,6 +233,9 @@ final class ConversationViewController: OWSViewController, OWSNavigationChildCon
-         owsAssertDebug(self.navigationController != nil || self.isInPreviewPlatter)
+@@ -227,6 +227,9 @@ final class ConversationViewController: OWSViewController, OWSNavigationChildCon
+         owsAssertDebug(navigationController != nil || isInPreviewPlatter)
  
          super.viewDidLoad()
 +#if targetEnvironment(macCatalyst)
@@ -614,23 +614,22 @@ index 23c0095..5a83623 100644
  
          createContents()
          createConversationScrollButtons()
-@@ -275,6 +278,14 @@ final class ConversationViewController: OWSViewController, OWSNavigationChildCon
-         self.collectionView.autoPinEdge(toSuperviewEdge: .bottom)
-         self.collectionView.autoPinEdge(toSuperviewSafeArea: .leading)
-         self.collectionView.autoPinEdge(toSuperviewSafeArea: .trailing)
+@@ -273,6 +276,13 @@ final class ConversationViewController: OWSViewController, OWSNavigationChildCon
+ 
+         view.addSubview(collectionView)
+         collectionView.autoPinEdgesToSuperviewEdges()
 +#if targetEnvironment(macCatalyst)
 +        if #available(iOS 26, *) {
-+            // The automatic edge effect style on Mac is "hard", which leaves the header and the
-+            // input toolbar without a backdrop over the wallpaper. Use iOS's soft blur.
-+            self.collectionView.topEdgeEffect.style = .soft
-+            self.collectionView.bottomEdgeEffect.style = .soft
++            // The automatic edge effect style on Mac is "hard", which leaves the input toolbar
++            // without a backdrop over the wallpaper. Use iOS's soft blur, as the top edge does.
++            collectionView.bottomEdgeEffect.style = .soft
 +        }
 +#endif
  
-         self.collectionView.accessibilityIdentifier = "collectionView"
- 
+         // This is necessary because collection view is neither the root view
+         // nor is it located at index 0.
 diff --git a/Signal/DeviceTransfer/DeviceTransfer.swift b/Signal/DeviceTransfer/DeviceTransfer.swift
-index 1455454..374f719 100644
+index 716aeb69..0d1a9601 100644
 --- a/Signal/DeviceTransfer/DeviceTransfer.swift
 +++ b/Signal/DeviceTransfer/DeviceTransfer.swift
 @@ -6,7 +6,9 @@
@@ -663,7 +662,7 @@ index 1455454..374f719 100644
  
      enum Error: Swift.Error {
 diff --git a/Signal/DeviceTransfer/DeviceTransferCoordinator.swift b/Signal/DeviceTransfer/DeviceTransferCoordinator.swift
-index 69b0241..0f9a992 100644
+index 69b02415..0f9a9920 100644
 --- a/Signal/DeviceTransfer/DeviceTransferCoordinator.swift
 +++ b/Signal/DeviceTransfer/DeviceTransferCoordinator.swift
 @@ -104,6 +104,7 @@ public class DeviceTransferCoordinator {
@@ -685,7 +684,7 @@ index 69b0241..0f9a992 100644
          self.incomingDeviceTransferTask = try IncomingDeviceTransferTask(
              db: db,
 diff --git a/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift b/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift
-index a9acb91..d0ecf31 100644
+index a9acb915..d0ecf312 100644
 --- a/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift
 +++ b/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift
 @@ -3,12 +3,16 @@
@@ -739,7 +738,7 @@ index a9acb91..d0ecf31 100644
                  Task {
                      await viewModel.propmtUserToCancelTransfer()
 diff --git a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferConnectionFactory.swift b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferConnectionFactory.swift
-index b7336d4..f27d4d3 100644
+index b7336d40..f27d4d30 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferConnectionFactory.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferConnectionFactory.swift
 @@ -3,6 +3,8 @@
@@ -758,7 +757,7 @@ index b7336d4..f27d4d3 100644
 +
 +#endif
 diff --git a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift
-index d7a1692..81fe8aa 100644
+index d7a16927..81fe8aa8 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift
 @@ -3,6 +3,8 @@
@@ -777,7 +776,7 @@ index d7a1692..81fe8aa 100644
 +
 +#endif
 diff --git a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferOutgoingConnection.swift b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferOutgoingConnection.swift
-index 07aaf37..d72306b 100644
+index 02eda274..ff7b1f88 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferOutgoingConnection.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferOutgoingConnection.swift
 @@ -3,6 +3,8 @@
@@ -789,14 +788,14 @@ index 07aaf37..d72306b 100644
  import CryptoKit
  import Foundation
  import Network
-@@ -231,3 +233,5 @@ class WADeviceTransferOutgoingConnection: DeviceTransfer.OutgoingConnection {
+@@ -226,3 +228,5 @@ class WADeviceTransferOutgoingConnection: DeviceTransfer.OutgoingConnection {
      }
  
  }
 +
 +#endif
 diff --git a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferPeer.swift b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferPeer.swift
-index 6c7dc3a..cdf24c5 100644
+index 6c7dc3ae..cdf24c54 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferPeer.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferPeer.swift
 @@ -3,6 +3,8 @@
@@ -815,7 +814,7 @@ index 6c7dc3a..cdf24c5 100644
 +
 +#endif
 diff --git a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferSession.swift b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferSession.swift
-index f3e2379..063cf2a 100644
+index f3e2379b..063cf2a5 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferSession.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferSession.swift
 @@ -3,6 +3,8 @@
@@ -834,7 +833,7 @@ index f3e2379..063cf2a 100644
 +
 +#endif
 diff --git a/Signal/DeviceTransfer/WiFiAware/WiFiAware+Extensions.swift b/Signal/DeviceTransfer/WiFiAware/WiFiAware+Extensions.swift
-index c3422ee..e704cd4 100644
+index c3422ee1..e704cd4b 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WiFiAware+Extensions.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WiFiAware+Extensions.swift
 @@ -3,6 +3,8 @@
@@ -853,10 +852,10 @@ index c3422ee..e704cd4 100644
 +
 +#endif
 diff --git a/Signal/Provisioning/ProvisioningCoordinatorImpl.swift b/Signal/Provisioning/ProvisioningCoordinatorImpl.swift
-index 2e77d3a..e523380 100644
+index 970772c4..8cb0b8a4 100644
 --- a/Signal/Provisioning/ProvisioningCoordinatorImpl.swift
 +++ b/Signal/Provisioning/ProvisioningCoordinatorImpl.swift
-@@ -634,6 +634,11 @@ class ProvisioningCoordinatorImpl: ProvisioningCoordinator {
+@@ -450,6 +450,11 @@ class ProvisioningCoordinatorImpl: ProvisioningCoordinator {
      // MARK: - Helpers
  
      private func getApnRegistrationId() async throws -> RegistrationRequestFactory.ApnRegistrationId? {
@@ -868,7 +867,7 @@ index 2e77d3a..e523380 100644
          do {
              return try await pushRegistrationManager
                  .requestPushTokens(forceRotation: false)
-@@ -652,6 +657,7 @@ class ProvisioningCoordinatorImpl: ProvisioningCoordinator {
+@@ -468,6 +473,7 @@ class ProvisioningCoordinatorImpl: ProvisioningCoordinator {
                  throw error
              }
          }
@@ -877,10 +876,10 @@ index 2e77d3a..e523380 100644
  
      private typealias VerifySecondaryDeviceResponse = Service.VerifySecondaryDeviceResponse
 diff --git a/Signal/QuickRestore/OutgoingDeviceRestoreViewModel.swift b/Signal/QuickRestore/OutgoingDeviceRestoreViewModel.swift
-index 0019404..cf719a2 100644
+index f86c0241..534455fa 100644
 --- a/Signal/QuickRestore/OutgoingDeviceRestoreViewModel.swift
 +++ b/Signal/QuickRestore/OutgoingDeviceRestoreViewModel.swift
-@@ -83,6 +83,7 @@ class OutgoingDeviceRestoreViewModel: ObservableObject {
+@@ -73,6 +73,7 @@ class OutgoingDeviceRestoreViewModel: ObservableObject {
              break
          case .deviceTransfer(let transferUrl):
              let factory: DeviceTransfer.ConnectionFactory
@@ -888,7 +887,7 @@ index 0019404..cf719a2 100644
              if
                  #available(iOS 26.0, *),
                  provisioningURL.capabilities.contains(.wifiaware),
-@@ -94,6 +95,9 @@ class OutgoingDeviceRestoreViewModel: ObservableObject {
+@@ -84,6 +85,9 @@ class OutgoingDeviceRestoreViewModel: ObservableObject {
              } else {
                  factory = MPCDeviceTransferConnectionFactory()
              }
@@ -899,10 +898,10 @@ index 0019404..cf719a2 100644
              let outgoingDeviceTransferTask = try OutgoingDeviceTransferTask(
                  deviceTransferURL: transferUrl,
 diff --git a/Signal/Registration/RegistrationCoordinatorImpl.swift b/Signal/Registration/RegistrationCoordinatorImpl.swift
-index 3593280..7f69398 100644
+index 21a87387..86042258 100644
 --- a/Signal/Registration/RegistrationCoordinatorImpl.swift
 +++ b/Signal/Registration/RegistrationCoordinatorImpl.swift
-@@ -645,7 +645,8 @@ public class RegistrationCoordinatorImpl: RegistrationCoordinator {
+@@ -636,7 +636,8 @@ public class RegistrationCoordinatorImpl: RegistrationCoordinator {
                          localFileBackupBookmarkData,
                          isStale: &isStale,
                      )
@@ -913,7 +912,7 @@ index 3593280..7f69398 100644
                  } catch {
                      throw OWSAssertionError("Unable to resolve bookmark data: \(error)")
 diff --git a/Signal/src/ViewControllers/AppSettings/Donations/BadgeGiftingConfirmationViewController+ApplePay.swift b/Signal/src/ViewControllers/AppSettings/Donations/BadgeGiftingConfirmationViewController+ApplePay.swift
-index 8f13d62..2de9441 100644
+index ccddffe4..01b31678 100644
 --- a/Signal/src/ViewControllers/AppSettings/Donations/BadgeGiftingConfirmationViewController+ApplePay.swift
 +++ b/Signal/src/ViewControllers/AppSettings/Donations/BadgeGiftingConfirmationViewController+ApplePay.swift
 @@ -26,6 +26,13 @@ extension BadgeGiftingConfirmationViewController {
@@ -931,7 +930,7 @@ index 8f13d62..2de9441 100644
          _ controller: PKPaymentAuthorizationController,
          didAuthorizePayment payment: PKPayment,
 diff --git a/Signal/src/ViewControllers/Donations/DonateViewController+PKPaymentAuthorizationControllerDelegate.swift b/Signal/src/ViewControllers/Donations/DonateViewController+PKPaymentAuthorizationControllerDelegate.swift
-index 0529b4a..c5182d2 100644
+index 0529b4a7..c5182d2c 100644
 --- a/Signal/src/ViewControllers/Donations/DonateViewController+PKPaymentAuthorizationControllerDelegate.swift
 +++ b/Signal/src/ViewControllers/Donations/DonateViewController+PKPaymentAuthorizationControllerDelegate.swift
 @@ -7,6 +7,13 @@ import Foundation
@@ -949,7 +948,7 @@ index 0529b4a..c5182d2 100644
          controller.dismiss()
      }
 diff --git a/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift b/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift
-index dbd9704..7cdbc69 100644
+index ca3362cf..7faeb1de 100644
 --- a/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift
 +++ b/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift
 @@ -145,6 +145,16 @@ class MediaPageViewController: UIPageViewController {
@@ -970,7 +969,7 @@ index dbd9704..7cdbc69 100644
          mediaInteractiveDismiss.addGestureRecognizer(to: view)
  
 diff --git a/Signal/src/ViewControllers/Photos/CameraCaptureSession.swift b/Signal/src/ViewControllers/Photos/CameraCaptureSession.swift
-index 6ff7963..9da85a5 100644
+index 6ff79637..9da85a5d 100644
 --- a/Signal/src/ViewControllers/Photos/CameraCaptureSession.swift
 +++ b/Signal/src/ViewControllers/Photos/CameraCaptureSession.swift
 @@ -101,6 +101,7 @@ class CameraCaptureSession: NSObject {
@@ -1073,7 +1072,7 @@ index 6ff7963..9da85a5 100644
  
      @available(*, unavailable, message: "Use init(session:) instead")
 diff --git a/Signal/src/ViewControllers/Photos/MediaControls.swift b/Signal/src/ViewControllers/Photos/MediaControls.swift
-index e2645c0..8abe9a4 100644
+index e2645c0b..8abe9a4c 100644
 --- a/Signal/src/ViewControllers/Photos/MediaControls.swift
 +++ b/Signal/src/ViewControllers/Photos/MediaControls.swift
 @@ -1548,8 +1548,10 @@ final class CameraBottomBar: UIView {
@@ -1126,7 +1125,7 @@ index e2645c0..8abe9a4 100644
  
      required init?(coder: NSCoder) {
 diff --git a/Signal/src/ViewControllers/Photos/PhotoCaptureViewController.swift b/Signal/src/ViewControllers/Photos/PhotoCaptureViewController.swift
-index c3bbfff..167bd16 100644
+index 71f9d920..e900c369 100644
 --- a/Signal/src/ViewControllers/Photos/PhotoCaptureViewController.swift
 +++ b/Signal/src/ViewControllers/Photos/PhotoCaptureViewController.swift
 @@ -635,11 +635,19 @@ class PhotoCaptureViewController: OWSViewController, OWSNavigationChildControlle
@@ -1150,10 +1149,10 @@ index c3bbfff..167bd16 100644
          // Content view is centered in view controller's view using "aspect fit" logic.
          constraints.append(contentsOf: [
 diff --git a/SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupManager.swift b/SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupManager.swift
-index 47e845b..c5f8889 100644
+index 62cdd9db..7bd3096b 100644
 --- a/SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupManager.swift
 +++ b/SignalServiceKit/Backups/LocalFileBackup/LocalFileBackupManager.swift
-@@ -744,7 +744,9 @@ public class LocalFileBackupManager: NSObject, UIDocumentPickerDelegate {
+@@ -744,7 +744,9 @@ public class LocalFileBackupManager: NSObject {
          var isStale = false
          do {
              resolvedURL = try securityScopedBookmarkAccess.urlForBookmarkData(bookmarkData, isStale: &isStale)
@@ -1165,10 +1164,10 @@ index 47e845b..c5f8889 100644
          } catch {
              logger.error("failedToResolveBookmark: \(error)")
 diff --git a/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift b/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift
-index 945eb2c..1c7f211 100644
+index 3e11723e..7096d388 100644
 --- a/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift
 +++ b/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift
-@@ -5010,7 +5010,8 @@ public class GRDBSchemaMigrator {
+@@ -5016,7 +5016,8 @@ public class GRDBSchemaMigrator {
  
          migrator.registerMigration(.dropTSAttachment) { tx in
              // Delete the legacy attachments folder, which is hopefully already
@@ -1178,7 +1177,7 @@ index 945eb2c..1c7f211 100644
              if
                  let containerURL = FileManager.default.containerURL(
                      forSecurityApplicationGroupIdentifier: TSConstants.applicationGroup,
-@@ -5019,6 +5020,7 @@ public class GRDBSchemaMigrator {
+@@ -5025,6 +5026,7 @@ public class GRDBSchemaMigrator {
                  let tsAttachmentsDir = containerURL.path.appendingPathComponent("Attachments")
                  try? FileManager.default.removeItem(atPath: tsAttachmentsDir)
              }
@@ -1187,7 +1186,7 @@ index 945eb2c..1c7f211 100644
              try tx.database.drop(table: "TSAttachmentMigration")
              try tx.database.drop(table: "model_TSAttachment")
 diff --git a/SignalServiceKit/Storage/SSKKeychainStorage.swift b/SignalServiceKit/Storage/SSKKeychainStorage.swift
-index 5d78fe2..6aad8df 100644
+index 5d78fe24..6aad8df1 100644
 --- a/SignalServiceKit/Storage/SSKKeychainStorage.swift
 +++ b/SignalServiceKit/Storage/SSKKeychainStorage.swift
 @@ -52,6 +52,9 @@ public class KeychainStorageImpl: KeychainStorage {
@@ -1343,7 +1342,7 @@ index 5d78fe2..6aad8df 100644
 +
 +#endif
 diff --git a/SignalUI/AV/AudioSession.swift b/SignalUI/AV/AudioSession.swift
-index 0a0783a..d4ed3e2 100644
+index 0a0783a5..d4ed3e2f 100644
 --- a/SignalUI/AV/AudioSession.swift
 +++ b/SignalUI/AV/AudioSession.swift
 @@ -194,6 +194,11 @@ public class AudioSession: NSObject {
@@ -1359,7 +1358,7 @@ index 0a0783a..d4ed3e2 100644
              if self.device.proximityState {
                  try setCategory(.playAndRecord)
 diff --git a/SignalUI/Media/ZoomableMediaView.swift b/SignalUI/Media/ZoomableMediaView.swift
-index 4927fe6..721f1a1 100644
+index 4927fe61..721f1a11 100644
 --- a/SignalUI/Media/ZoomableMediaView.swift
 +++ b/SignalUI/Media/ZoomableMediaView.swift
 @@ -26,6 +26,13 @@ public class ZoomableMediaView: UIScrollView {
@@ -1377,7 +1376,7 @@ index 4927fe6..721f1a1 100644
  
          addSubview(mediaView)
 diff --git a/SignalUI/RecipientPickers/ContactAccessLimitedReminderView.swift b/SignalUI/RecipientPickers/ContactAccessLimitedReminderView.swift
-index 7a61384..9a425d6 100644
+index 7a613840..9a425d6e 100644
 --- a/SignalUI/RecipientPickers/ContactAccessLimitedReminderView.swift
 +++ b/SignalUI/RecipientPickers/ContactAccessLimitedReminderView.swift
 @@ -15,6 +15,17 @@ struct ContactAccessLimitedReminderView: View {
@@ -1408,7 +1407,7 @@ index 7a61384..9a425d6 100644
      }
  }
 diff --git a/SignalUI/ViewControllers/ScanQRCodeViewController.swift b/SignalUI/ViewControllers/ScanQRCodeViewController.swift
-index f9e38ed..08d44db 100644
+index f9e38ed2..08d44db1 100644
 --- a/SignalUI/ViewControllers/ScanQRCodeViewController.swift
 +++ b/SignalUI/ViewControllers/ScanQRCodeViewController.swift
 @@ -743,11 +743,13 @@ private class QRCodeScanner {
