@@ -22,7 +22,7 @@ index 44e14af0..a3175f42 100644
          _ application: UIApplication,
          didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil,
 diff --git a/Signal/AppLaunch/AppLifecycleManager.swift b/Signal/AppLaunch/AppLifecycleManager.swift
-index a42eb989..638ce7de 100644
+index 9847dcfe..e17cfe3e 100644
 --- a/Signal/AppLaunch/AppLifecycleManager.swift
 +++ b/Signal/AppLaunch/AppLifecycleManager.swift
 @@ -111,9 +111,13 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
@@ -133,10 +133,10 @@ index 7ff0741a..d38ceab8 100644
      var collectionViewActiveContextMenuInteraction: ChatHistoryContextMenuInteraction?
      var longPressHandler: CVLongPressHandler?
 diff --git a/Signal/ConversationView/Components/CVComponentGenericAttachment.swift b/Signal/ConversationView/Components/CVComponentGenericAttachment.swift
-index 40a4526d..476e204c 100644
+index 2ea6ba30..e4f50bc6 100644
 --- a/Signal/ConversationView/Components/CVComponentGenericAttachment.swift
 +++ b/Signal/ConversationView/Components/CVComponentGenericAttachment.swift
-@@ -424,10 +424,13 @@ class CVComponentGenericAttachment: CVComponentBase, CVComponent, CVAccessibilit
+@@ -421,10 +421,13 @@ class CVComponentGenericAttachment: CVComponentBase, CVComponent, CVAccessibilit
          guard let url = try? attachmentStream.makeDecryptedCopy(filename: sourceFilename) else {
              return nil
          }
@@ -373,7 +373,7 @@ index 8025a1a0..4ad56a99 100644
      }
  
 diff --git a/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift b/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift
-index 178bac4c..77fd0fcb 100644
+index c325d63a..ebbbc7da 100644
 --- a/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift
 +++ b/Signal/ConversationView/ConversationViewController+ConversationInputToolbarDelegate.swift
 @@ -804,6 +804,47 @@ extension ConversationViewController {
@@ -424,7 +424,7 @@ index 178bac4c..77fd0fcb 100644
          let resourceValues: URLResourceValues?
          do {
              resourceValues = try url.resourceValues(forKeys: [.contentTypeKey, .isDirectoryKey])
-@@ -1029,3 +1070,65 @@ extension ConversationViewController {
+@@ -1033,3 +1074,65 @@ extension ConversationViewController {
          )
      }
  }
@@ -491,7 +491,7 @@ index 178bac4c..77fd0fcb 100644
 +
 +#endif
 diff --git a/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift b/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift
-index 356567ef..2d90cee6 100644
+index 562068b9..24759d13 100644
 --- a/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift
 +++ b/Signal/ConversationView/ConversationViewController+GestureRecognizers.swift
 @@ -33,6 +33,14 @@ extension ConversationViewController {
@@ -509,7 +509,7 @@ index 356567ef..2d90cee6 100644
          collectionViewPanGestureRecognizer.addTarget(self, action: #selector(handlePanGesture))
          collectionViewPanGestureRecognizer.delegate = self
          collectionView.addGestureRecognizer(collectionViewPanGestureRecognizer)
-@@ -212,6 +220,28 @@ extension ConversationViewController {
+@@ -214,6 +222,28 @@ extension ConversationViewController {
          longPressHandler.startContextMenuGesture(cell: cell)
      }
  
@@ -538,7 +538,7 @@ index 356567ef..2d90cee6 100644
      private func findLongPressHandler(sender: UILongPressGestureRecognizer) -> CVLongPressHandler? {
          guard let cell = findCell(forGesture: sender) else {
              return nil
-@@ -513,3 +543,45 @@ class CVPanHandler {
+@@ -515,3 +545,45 @@ class CVPanHandler {
          )
      }
  }
@@ -629,7 +629,7 @@ index 7e91461c..512fd0e3 100644
          // This is necessary because collection view is neither the root view
          // nor is it located at index 0.
 diff --git a/Signal/DeviceTransfer/DeviceTransfer.swift b/Signal/DeviceTransfer/DeviceTransfer.swift
-index 716aeb69..0d1a9601 100644
+index 079ced97..d40006cd 100644
 --- a/Signal/DeviceTransfer/DeviceTransfer.swift
 +++ b/Signal/DeviceTransfer/DeviceTransfer.swift
 @@ -6,7 +6,9 @@
@@ -684,7 +684,7 @@ index 69b02415..0f9a9920 100644
          self.incomingDeviceTransferTask = try IncomingDeviceTransferTask(
              db: db,
 diff --git a/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift b/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift
-index a9acb915..d0ecf312 100644
+index 55a0cfc1..337cf0b5 100644
 --- a/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift
 +++ b/Signal/DeviceTransfer/DeviceTransferStatusViewController.swift
 @@ -3,12 +3,16 @@
@@ -704,7 +704,7 @@ index a9acb915..d0ecf312 100644
  
  // MARK: - DeviceTransferStatusViewController
  
-@@ -149,6 +153,8 @@ class DeviceTransferStatusViewController: HostingController<TransferWrapperView>
+@@ -154,6 +158,8 @@ class DeviceTransferStatusViewController: HostingController<TransferWrapperView>
  
      @available(iOS 26, *)
      private func presentChooseDeviceToPairWithPrompt() {
@@ -713,7 +713,7 @@ index a9acb915..d0ecf312 100644
          let title: String
          if coordinator.transferStatusViewModel.discoveredPeers.count > 1 {
              title = OWSLocalizedString(
-@@ -215,6 +221,7 @@ class DeviceTransferStatusViewController: HostingController<TransferWrapperView>
+@@ -220,6 +226,7 @@ class DeviceTransferStatusViewController: HostingController<TransferWrapperView>
              }),
          )
          present(sheet, animated: true)
@@ -721,7 +721,7 @@ index a9acb915..d0ecf312 100644
      }
  
      private func presentContinueOnOtherDevicePrompt() {
-@@ -311,6 +318,7 @@ struct TransferPairingView: View {
+@@ -316,6 +323,7 @@ struct TransferPairingView: View {
                  .padding(.horizontal, 8)
              TutorialStack(isNewDevice: isNewDevice)
              Spacer()
@@ -729,7 +729,7 @@ index a9acb915..d0ecf312 100644
              if !isNewDevice {
                  DevicePicker(
                      .wifiAware(
-@@ -354,6 +362,7 @@ struct TransferPairingView: View {
+@@ -359,6 +367,7 @@ struct TransferPairingView: View {
                  }
                  .buttonStyle(Registration.UI.LargePrimaryButtonStyle())
              }
@@ -757,7 +757,7 @@ index b7336d40..f27d4d30 100644
 +
 +#endif
 diff --git a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift
-index d7a16927..81fe8aa8 100644
+index f1b93ddd..ce6f3d4d 100644
 --- a/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift
 +++ b/Signal/DeviceTransfer/WiFiAware/WADeviceTransferIncomingConnection.swift
 @@ -3,6 +3,8 @@
@@ -769,7 +769,7 @@ index d7a16927..81fe8aa8 100644
  import Foundation
  import Network
  import SignalServiceKit
-@@ -343,3 +345,5 @@ private class AsyncStreamBroadcast<T> {
+@@ -344,3 +346,5 @@ private class AsyncStreamBroadcast<T> {
          }
      }
  }
@@ -898,10 +898,10 @@ index f86c0241..534455fa 100644
              let outgoingDeviceTransferTask = try OutgoingDeviceTransferTask(
                  deviceTransferURL: transferUrl,
 diff --git a/Signal/Registration/RegistrationCoordinatorImpl.swift b/Signal/Registration/RegistrationCoordinatorImpl.swift
-index 21a87387..86042258 100644
+index 239b4877..75b42c50 100644
 --- a/Signal/Registration/RegistrationCoordinatorImpl.swift
 +++ b/Signal/Registration/RegistrationCoordinatorImpl.swift
-@@ -636,7 +636,8 @@ public class RegistrationCoordinatorImpl: RegistrationCoordinator {
+@@ -649,7 +649,8 @@ public class RegistrationCoordinatorImpl: RegistrationCoordinator {
                          localFileBackupBookmarkData,
                          isStale: &isStale,
                      )
@@ -948,7 +948,7 @@ index 0529b4a7..c5182d2c 100644
          controller.dismiss()
      }
 diff --git a/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift b/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift
-index ca3362cf..7faeb1de 100644
+index 4b75df5e..4de2a9e0 100644
 --- a/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift
 +++ b/Signal/src/ViewControllers/MediaGallery/MediaPageViewController.swift
 @@ -145,6 +145,16 @@ class MediaPageViewController: UIPageViewController {
@@ -1164,10 +1164,10 @@ index 62cdd9db..7bd3096b 100644
          } catch {
              logger.error("failedToResolveBookmark: \(error)")
 diff --git a/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift b/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift
-index 3e11723e..7096d388 100644
+index 2682c35b..eb2e055a 100644
 --- a/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift
 +++ b/SignalServiceKit/Storage/Database/GRDBSchemaMigrator.swift
-@@ -5016,7 +5016,8 @@ public class GRDBSchemaMigrator {
+@@ -5019,7 +5019,8 @@ public class GRDBSchemaMigrator {
  
          migrator.registerMigration(.dropTSAttachment) { tx in
              // Delete the legacy attachments folder, which is hopefully already
@@ -1177,7 +1177,7 @@ index 3e11723e..7096d388 100644
              if
                  let containerURL = FileManager.default.containerURL(
                      forSecurityApplicationGroupIdentifier: TSConstants.applicationGroup,
-@@ -5025,6 +5026,7 @@ public class GRDBSchemaMigrator {
+@@ -5028,6 +5029,7 @@ public class GRDBSchemaMigrator {
                  let tsAttachmentsDir = containerURL.path.appendingPathComponent("Attachments")
                  try? FileManager.default.removeItem(atPath: tsAttachmentsDir)
              }
